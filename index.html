@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro de Alabanza Oasis Texas</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f6f0;
+      color: #24352b;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #183c30;
+      color: white;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    nav a:hover {
+      color: #d8c49a;
+    }
+
+    .language {
+      background: #d8c49a;
+      color: #183c30;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #183c30, #52745c);
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 19px;
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #d8c49a;
+      color: #183c30;
+      padding: 13px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 65px 10%;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 30px;
+      margin-bottom: 20px;
+      color: #183c30;
+    }
+
+    section p {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .services {
+      background: #eae8df;
+    }
+
+    .service-box {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      margin: 15px auto;
+      max-width: 450px;
+    }
+
+    footer {
+      background: #183c30;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        width: 100%;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 5px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">OASIS TEXAS</div>
+
+    <nav>
+      <a href="#inicio" data-es="Inicio" data-en="Home">Inicio</a>
+      <a href="#nosotros" data-es="Nosotros" data-en="About">Nosotros</a>
+      <a href="#servicios" data-es="Servicios" data-en="Services">Servicios</a>
+      <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+    </nav>
+
+    <button class="language" onclick="toggleLanguage()">
+      English
+    </button>
+  </header>
+
+  <main>
+    <div class="hero" id="inicio">
+      <h1 data-es="Centro de Alabanza Oasis Texas"
+          data-en="Oasis Texas Worship Center">
+        Centro de Alabanza Oasis Texas
+      </h1>
+
+      <p data-es="Un lugar para encontrar la presencia de Dios, renovar tu fe y crecer en comunidad."
+         data-en="A place to experience the presence of God, renew your faith, and grow in community.">
+        Un lugar para encontrar la presencia de Dios,
+        renovar tu fe y crecer en comunidad.
+      </p>
+
+      <a href="#servicios" class="button"
+         data-es="Acompáñanos"
+         data-en="Join Us">
+        Acompáñanos
+      </a>
+    </div>
+
+    <section id="nosotros">
+      <h2 data-es="¡Bienvenidos a Oasis!"
+          data-en="Welcome to Oasis!">
+        ¡Bienvenidos a Oasis!
+      </h2>
+
+      <p data-es="Somos una familia de fe que busca amar a Dios, servir a nuestra comunidad y compartir el mensaje de Jesús. Nos encantaría que formaras parte de nuestra familia."
+         data-en="We are a family of faith seeking to love God, serve our community, and share the message of Jesus. We would love for you to become part of our family.">
+        Somos una familia de fe que busca amar a Dios,
+        servir a nuestra comunidad y compartir el mensaje
+        de Jesús. Nos encantaría que formaras parte
+        de nuestra familia.
+      </p>
+    </section>
+
+    <section class="services" id="servicios">
+      <h2 data-es="Nuestros Servicios"
+          data-en="Our Services">
+        Nuestros Servicios
+      </h2>
+
+      <div class="service-box">
+        <h3 data-es="Servicio de Adoración"
+            data-en="Worship Service">
+          Servicio de Adoración
+        </h3>
+
+        <p data-es="Día y hora próximamente"
+           data-en="Day and time coming soon">
+          Día y hora próximamente
+        </p>
+      </div>
+
+      <div class="service-box">
+        <h3 data-es="Estudio Bíblico"
+            data-en="Bible Study">
+          Estudio Bíblico
+        </h3>
+
+        <p data-es="Día y hora próximamente"
+           data-en="Day and time coming soon">
+          Día y hora próximamente
+        </p>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2 data-es="¡Visítanos!"
+          data-en="Come Visit Us!">
+        ¡Visítanos!
+      </h2>
+
+      <p data-es="Nos encantaría conocerte. Pronto encontrarás aquí nuestra dirección y más información."
+         data-en="We would love to meet you. Our address and more information will be available here soon.">
+        Nos encantaría conocerte. Pronto encontrarás
+        aquí nuestra dirección y más información.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Centro de Alabanza Oasis Texas</p>
+    <p>© 2026 Oasis Texas</p>
+  </footer>
+
+  <script>
+    let currentLanguage = "es";
+
+    function toggleLanguage() {
+      currentLanguage = currentLanguage === "es" ? "en" : "es";
+
+      document.querySelectorAll("[data-es]").forEach(element => {
+        element.textContent = element.getAttribute(
+          "data-" + currentLanguage
+        );
+      });
+
+      document.querySelector(".language").textContent =
+        currentLanguage === "es" ? "English" : "Español";
+
+      document.documentElement.lang = currentLanguage;
+    }
+  </script>
+
+</body>
+</html>
