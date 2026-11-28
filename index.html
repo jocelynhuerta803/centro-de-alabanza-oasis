@@ -6,136 +6,584 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Centro de Alabanza Oasis Texas</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <style>
+    :root {
+      --green: #102c25;
+      --green-light: #1c4538;
+      --gold: #d8b779;
+      --cream: #f7f3e9;
+      --white: #fffdf8;
+      --muted: #c6d2ca;
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #f8f6f0;
-      color: #24352b;
-      line-height: 1.6;
+      font-family: "DM Sans", sans-serif;
+      background: var(--green);
+      color: var(--white);
+      overflow-x: hidden;
     }
 
-    header {
-      background: #183c30;
-      color: white;
-      padding: 20px 8%;
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 7%;
+      background: rgba(16, 44, 37, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(216, 183, 121, 0.16);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: "Playfair Display", serif;
+      font-size: 23px;
+    }
+
+    .brand-name {
+      max-width: 190px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .language-button,
+    .motion-button {
+      border: 1px solid rgba(216, 183, 121, 0.5);
+      background: transparent;
+      color: var(--gold);
+      border-radius: 30px;
+      padding: 9px 15px;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .language-button:hover,
+    .motion-button:hover {
+      background: var(--gold);
+      color: var(--green);
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      padding: 90px 9%;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 75% 45%, rgba(61, 113, 83, 0.42), transparent 45%),
+        linear-gradient(135deg, #102c25 20%, #163a30 65%, #0c241e);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(2px);
+    }
+
+    .hero::before {
+      width: 420px;
+      height: 420px;
+      right: -100px;
+      top: 10%;
+      border: 1px solid rgba(216, 183, 121, 0.22);
+      box-shadow:
+        0 0 0 45px rgba(216, 183, 121, 0.025),
+        0 0 0 90px rgba(216, 183, 121, 0.025);
+    }
+
+    .hero::after {
+      width: 240px;
+      height: 240px;
+      right: 12%;
+      bottom: -100px;
+      background: rgba(216, 183, 121, 0.12);
+      filter: blur(70px);
+    }
+
+    .hero-content {
+      max-width: 760px;
+      animation: heroIn 1s ease both;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 82px);
+      line-height: 1.08;
+      max-width: 850px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-description {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 23px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button-gold {
+      background: var(--gold);
+      color: var(--green);
+    }
+
+    .button-outline {
+      border: 1px solid rgba(255, 253, 248, 0.35);
+      color: var(--white);
+    }
+
+    .scroll-note {
+      position: absolute;
+      bottom: 30px;
+      left: 9%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* SECTION STYLE */
+
+    section {
+      scroll-margin-top: 85px;
+    }
+
+    .section {
+      padding: 100px 9%;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 50px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .section-heading p {
+      color: #66756d;
+      line-height: 1.8;
+    }
+
+    .cream-section {
+      background: var(--cream);
+      color: var(--green);
+    }
+
+    .cream-section .eyebrow {
+      color: #96713b;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-art {
+      min-height: 360px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(216, 183, 121, 0.4), transparent 30%),
+        linear-gradient(145deg, #244b3d, #102c25);
+      display: grid;
+      place-items: center;
+    }
+
+    .about-art::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(216, 183, 121, 0.5);
+      border-radius: 50%;
+    }
+
+    .about-art::after {
+      content: "✦";
+      color: var(--gold);
+      font-size: 100px;
+      font-family: "Playfair Display", serif;
+    }
+
+    .about-text p {
+      color: #66756d;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .about-text h2 {
+      font-size: clamp(34px, 5vw, 50px);
+      margin-bottom: 25px;
+    }
+
+    /* SERVICES */
+
+    .services-section {
+      background: #17372e;
+    }
+
+    .services-section .section-heading p {
+      color: var(--muted);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 30px;
+      min-height: 220px;
+      border: 1px solid rgba(216, 183, 121, 0.2);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.035);
+      transition: transform 0.3s ease, background 0.3s ease,
+                  border-color 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      background: rgba(216, 183, 121, 0.08);
+      border-color: rgba(216, 183, 121, 0.65);
+    }
+
+    .service-icon {
+      color: var(--gold);
+      font-size: 27px;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* VERSE / QUOTE */
+
+    .quote-section {
+      padding: 90px 9%;
+      text-align: center;
+      background: var(--gold);
+      color: var(--green);
+    }
+
+    .quote-symbol {
+      font-family: "Playfair Display", serif;
+      font-size: 55px;
+      line-height: 1;
+      opacity: 0.6;
+    }
+
+    .quote-section blockquote {
+      max-width: 850px;
+      margin: 15px auto 20px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(27px, 4vw, 43px);
+      line-height: 1.35;
+    }
+
+    .quote-section p {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(61, 113, 83, 0.3), transparent 60%),
+        var(--green);
+    }
+
+    .contact-section .section-heading {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-section .section-heading p {
+      color: var(--muted);
+    }
+
+    .contact-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .contact-item {
+      padding: 15px 22px;
+      border: 1px solid rgba(216, 183, 121, 0.25);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    /* FOOTER */
+
+    footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 15px;
+      gap: 18px;
+      padding: 25px 9%;
+      border-top: 1px solid rgba(216, 183, 121, 0.15);
+      color: var(--muted);
+      font-size: 12px;
     }
 
-    .logo {
-      font-size: 20px;
-      font-weight: bold;
+    footer .footer-name {
+      color: var(--gold);
     }
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 10px;
+    /* SCROLL REVEAL */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
-    nav a:hover {
-      color: #d8c49a;
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .language {
-      background: #d8c49a;
-      color: #183c30;
-      border: none;
-      padding: 9px 15px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-weight: bold;
+    .delay-1 { transition-delay: 0.12s; }
+    .delay-2 { transition-delay: 0.24s; }
+
+    @keyframes heroIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .hero {
-      text-align: center;
-      padding: 100px 20px;
-      background: linear-gradient(135deg, #183c30, #52745c);
-      color: white;
-    }
+    /* ACCESSIBILITY + MOBILE */
 
-    .hero h1 {
-      font-size: 42px;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      font-size: 19px;
-      max-width: 650px;
-      margin: 0 auto 30px;
-    }
-
-    .button {
-      display: inline-block;
-      background: #d8c49a;
-      color: #183c30;
-      padding: 13px 25px;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    section {
-      padding: 65px 10%;
-      text-align: center;
-    }
-
-    section h2 {
-      font-size: 30px;
-      margin-bottom: 20px;
-      color: #183c30;
-    }
-
-    section p {
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .services {
-      background: #eae8df;
-    }
-
-    .service-box {
-      background: white;
-      padding: 25px;
-      border-radius: 15px;
-      margin: 15px auto;
-      max-width: 450px;
-    }
-
-    footer {
-      background: #183c30;
-      color: white;
-      text-align: center;
-      padding: 30px 15px;
-    }
-
-    @media (max-width: 700px) {
-      header {
-        justify-content: center;
-        text-align: center;
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
 
-      nav {
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    body.motion-paused *,
+    body.motion-paused *::before,
+    body.motion-paused *::after {
+      animation-play-state: paused !important;
+      transition: none !important;
+    }
+
+    @media (max-width: 850px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        order: 3;
         width: 100%;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
       }
 
-      nav a {
-        display: inline-block;
-        margin: 5px;
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 78vh;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .navbar {
+        padding: 15px 5%;
+      }
+
+      .brand-name {
+        max-width: 145px;
+        font-size: 11px;
+      }
+
+      .nav-links {
+        font-size: 12px;
+      }
+
+      .section,
+      .hero,
+      .quote-section {
+        padding-left: 6%;
+        padding-right: 6%;
       }
 
       .hero h1 {
-        font-size: 32px;
+        font-size: 43px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .scroll-note {
+        left: 6%;
       }
     }
   </style>
@@ -143,123 +591,257 @@
 
 <body>
 
-  <header>
-    <div class="logo">OASIS TEXAS</div>
+  <nav class="navbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">O</span>
+      <span class="brand-name">CENTRO DE ALABANZA<br>OASIS TEXAS</span>
+    </a>
 
-    <nav>
-      <a href="#inicio" data-es="Inicio" data-en="Home">Inicio</a>
-      <a href="#nosotros" data-es="Nosotros" data-en="About">Nosotros</a>
-      <a href="#servicios" data-es="Servicios" data-en="Services">Servicios</a>
-      <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
-    </nav>
-
-    <button class="language" onclick="toggleLanguage()">
-      English
-    </button>
-  </header>
-
-  <main>
-    <div class="hero" id="inicio">
-      <h1 data-es="Centro de Alabanza Oasis Texas"
-          data-en="Oasis Texas Worship Center">
-        Centro de Alabanza Oasis Texas
-      </h1>
-
-      <p data-es="Un lugar para encontrar la presencia de Dios, renovar tu fe y crecer en comunidad."
-         data-en="A place to experience the presence of God, renew your faith, and grow in community.">
-        Un lugar para encontrar la presencia de Dios,
-        renovar tu fe y crecer en comunidad.
-      </p>
-
-      <a href="#servicios" class="button"
-         data-es="Acompáñanos"
-         data-en="Join Us">
-        Acompáñanos
-      </a>
+    <div class="nav-links">
+      <a href="#about" data-es="Nosotros" data-en="About">Nosotros</a>
+      <a href="#services" data-es="Reuniones" data-en="Gatherings">Reuniones</a>
+      <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
     </div>
 
-    <section id="nosotros">
-      <h2 data-es="¡Bienvenidos a Oasis!"
-          data-en="Welcome to Oasis!">
-        ¡Bienvenidos a Oasis!
-      </h2>
+    <button class="language-button" id="languageButton">EN</button>
+  </nav>
 
-      <p data-es="Somos una familia de fe que busca amar a Dios, servir a nuestra comunidad y compartir el mensaje de Jesús. Nos encantaría que formaras parte de nuestra familia."
-         data-en="We are a family of faith seeking to love God, serve our community, and share the message of Jesus. We would love for you to become part of our family.">
-        Somos una familia de fe que busca amar a Dios,
-        servir a nuestra comunidad y compartir el mensaje
-        de Jesús. Nos encantaría que formaras parte
-        de nuestra familia.
-      </p>
-    </section>
-
-    <section class="services" id="servicios">
-      <h2 data-es="Nuestros Servicios"
-          data-en="Our Services">
-        Nuestros Servicios
-      </h2>
-
-      <div class="service-box">
-        <h3 data-es="Servicio de Adoración"
-            data-en="Worship Service">
-          Servicio de Adoración
-        </h3>
-
-        <p data-es="Día y hora próximamente"
-           data-en="Day and time coming soon">
-          Día y hora próximamente
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow"
+           data-es="Un lugar para crecer en fe"
+           data-en="A place to grow in faith">
+          Un lugar para crecer en fe
         </p>
+
+        <h1 data-es="Bienvenido a <span>Oasis</span>"
+            data-en="Welcome to <span>Oasis</span>">
+          Bienvenido a <span>Oasis</span>
+        </h1>
+
+        <p class="hero-description"
+           data-es="Un lugar para alabar, encontrar esperanza y crecer juntos como familia en Cristo."
+           data-en="A place to worship, find hope, and grow together as a family in Christ.">
+          Un lugar para alabar, encontrar esperanza y crecer juntos como familia en Cristo.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#about" class="button button-gold"
+             data-es="Conócenos" data-en="Get to know us">
+            Conócenos
+          </a>
+
+          <a href="#contact" class="button button-outline"
+             data-es="Visítanos" data-en="Visit us">
+            Visítanos
+          </a>
+        </div>
       </div>
 
-      <div class="service-box">
-        <h3 data-es="Estudio Bíblico"
-            data-en="Bible Study">
-          Estudio Bíblico
-        </h3>
-
-        <p data-es="Día y hora próximamente"
-           data-en="Day and time coming soon">
-          Día y hora próximamente
-        </p>
+      <div class="scroll-note">
+        <span class="scroll-line"></span>
+        <span data-es="Desliza para explorar" data-en="Scroll to explore">
+          Desliza para explorar
+        </span>
       </div>
     </section>
 
-    <section id="contacto">
-      <h2 data-es="¡Visítanos!"
-          data-en="Come Visit Us!">
-        ¡Visítanos!
-      </h2>
+    <section class="section cream-section" id="about">
+      <div class="about-grid">
+        <div class="about-art reveal"></div>
 
-      <p data-es="Nos encantaría conocerte. Pronto encontrarás aquí nuestra dirección y más información."
-         data-en="We would love to meet you. Our address and more information will be available here soon.">
-        Nos encantaría conocerte. Pronto encontrarás
-        aquí nuestra dirección y más información.
-      </p>
+        <div class="about-text reveal delay-1">
+          <p class="eyebrow"
+             data-es="Nuestra iglesia"
+             data-en="Our church">
+            Nuestra iglesia
+          </p>
+
+          <h2 data-es="Un oasis de fe, amor y esperanza."
+              data-en="An oasis of faith, love, and hope.">
+            Un oasis de fe, amor y esperanza.
+          </h2>
+
+          <p data-es="En Centro de Alabanza Oasis Texas, queremos crear un lugar donde cada persona pueda sentirse bienvenida, acercarse a Dios y encontrar una comunidad que camine junto a ella."
+             data-en="At Centro de Alabanza Oasis Texas, we want to create a place where everyone feels welcome, can draw closer to God, and find a community to walk alongside them.">
+            En Centro de Alabanza Oasis Texas, queremos crear un lugar donde cada persona pueda sentirse bienvenida, acercarse a Dios y encontrar una comunidad que camine junto a ella.
+          </p>
+
+          <p data-es="Nuestra oración es que cada visita sea una oportunidad para crecer en fe y compartir el amor de Cristo."
+             data-en="Our prayer is that every visit becomes an opportunity to grow in faith and share the love of Christ.">
+            Nuestra oración es que cada visita sea una oportunidad para crecer en fe y compartir el amor de Cristo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="section-heading reveal">
+        <p class="eyebrow"
+           data-es="Ven y comparte"
+           data-en="Come and be part of it">
+          Ven y comparte
+        </p>
+
+        <h2 data-es="Hay un lugar para ti."
+            data-en="There is a place for you.">
+          Hay un lugar para ti.
+        </h2>
+
+        <p data-es="Nos reunimos para adorar a Dios, aprender de Su palabra y fortalecer nuestra comunidad."
+           data-en="We gather to worship God, learn from His word, and strengthen our community.">
+          Nos reunimos para adorar a Dios, aprender de Su palabra y fortalecer nuestra comunidad.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <div class="service-icon">✦</div>
+          <h3 data-es="Alabanza" data-en="Worship">Alabanza</h3>
+          <p data-es="Un tiempo para adorar a Dios juntos con alegría y gratitud."
+             data-en="A time to worship God together with joy and gratitude.">
+            Un tiempo para adorar a Dios juntos con alegría y gratitud.
+          </p>
+        </article>
+
+        <article class="service-card reveal delay-1">
+          <div class="service-icon">✧</div>
+          <h3 data-es="Palabra" data-en="The Word">Palabra</h3>
+          <p data-es="Aprendemos y crecemos a través de la palabra de Dios."
+             data-en="We learn and grow through the word of God.">
+            Aprendemos y crecemos a través de la palabra de Dios.
+          </p>
+        </article>
+
+        <article class="service-card reveal delay-2">
+          <div class="service-icon">♡</div>
+          <h3 data-es="Comunidad" data-en="Community">Comunidad</h3>
+          <p data-es="Caminamos juntos, apoyándonos y compartiendo el amor de Cristo."
+             data-en="We walk together, supporting one another and sharing Christ's love.">
+            Caminamos juntos, apoyándonos y compartiendo el amor de Cristo.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-section reveal">
+      <div class="quote-symbol">“</div>
+
+      <blockquote data-es="Gustad, y ved que es bueno Jehová."
+                 data-en="Taste and see that the Lord is good.">
+        Gustad, y ved que es bueno Jehová.
+      </blockquote>
+
+      <p data-es="Salmo 34:8" data-en="Psalm 34:8">Salmo 34:8</p>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-heading reveal">
+        <p class="eyebrow"
+           data-es="Nos encantaría conocerte"
+           data-en="We would love to meet you">
+          Nos encantaría conocerte
+        </p>
+
+        <h2 data-es="Ven tal como eres."
+            data-en="Come as you are.">
+          Ven tal como eres.
+        </h2>
+
+        <p data-es="Estamos preparando este espacio para compartir información sobre nuestras reuniones y cómo visitarnos."
+           data-en="We are preparing this space to share information about our gatherings and how to visit us.">
+          Estamos preparando este espacio para compartir información sobre nuestras reuniones y cómo visitarnos.
+        </p>
+      </div>
+
+      <div class="contact-details reveal">
+        <div class="contact-item">
+          <strong data-es="Ubicación" data-en="Location">Ubicación</strong>
+          <span data-es="Texas — dirección por confirmar"
+                data-en="Texas — address to be added">
+            Texas — dirección por confirmar
+          </span>
+        </div>
+
+        <div class="contact-item">
+          <strong data-es="Horarios" data-en="Service times">Horarios</strong>
+          <span data-es="Próximamente"
+                data-en="Coming soon">
+            Próximamente
+          </span>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>Centro de Alabanza Oasis Texas</p>
-    <p>© 2026 Oasis Texas</p>
+    <span class="footer-name">Centro de Alabanza Oasis Texas</span>
+    <span data-es="Fe · Amor · Comunidad"
+          data-en="Faith · Love · Community">
+      Fe · Amor · Comunidad
+    </span>
+
+    <button class="motion-button" id="motionButton"
+            data-es="Pausar movimiento"
+            data-en="Pause motion">
+      Pausar movimiento
+    </button>
   </footer>
 
   <script>
+    // Spanish and English language toggle
+    const languageButton = document.getElementById("languageButton");
     let currentLanguage = "es";
 
-    function toggleLanguage() {
+    languageButton.addEventListener("click", () => {
       currentLanguage = currentLanguage === "es" ? "en" : "es";
 
-      document.querySelectorAll("[data-es]").forEach(element => {
-        element.textContent = element.getAttribute(
-          "data-" + currentLanguage
-        );
+      document.documentElement.lang = currentLanguage;
+      languageButton.textContent = currentLanguage === "es" ? "EN" : "ES";
+
+      document.querySelectorAll("[data-es][data-en]").forEach(element => {
+        element.innerHTML = element.dataset[currentLanguage];
       });
 
-      document.querySelector(".language").textContent =
-        currentLanguage === "es" ? "English" : "Español";
+      motionButton.textContent =
+        document.body.classList.contains("motion-paused")
+          ? (currentLanguage === "es" ? "Reanudar movimiento" : "Resume motion")
+          : (currentLanguage === "es" ? "Pausar movimiento" : "Pause motion");
+    });
 
-      document.documentElement.lang = currentLanguage;
+    // Reveal sections as they enter the screen
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.15
+      });
+
+      revealElements.forEach(element => observer.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
     }
+
+    // Pause/resume motion effects
+    const motionButton = document.getElementById("motionButton");
+
+    motionButton.addEventListener("click", () => {
+      document.body.classList.toggle("motion-paused");
+
+      const paused = document.body.classList.contains("motion-paused");
+
+      motionButton.textContent = paused
+        ? (currentLanguage === "es" ? "Reanudar movimiento" : "Resume motion")
+        : (currentLanguage === "es" ? "Pausar movimiento" : "Pause motion");
+    });
   </script>
 
 </body>
